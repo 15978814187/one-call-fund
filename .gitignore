@@ -1,0 +1,4 @@
+fund-coach.config.yaml
+fund-log/
+__pycache__/
+*.pyc

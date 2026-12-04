@@ -1,0 +1,67 @@
+# 复制为 fund-coach.config.yaml 后修改。不要把真实账户截图或个人身份信息提交到公开仓库。
+
+rules_version: 1
+
+capital:
+  basis: snapshot_total      # 比例分母：snapshot_total（快照总资产，推荐）| fixed_budget
+  fixed_budget: 10000
+  accounts:                  # 分账记录，风险合并计算
+    - name: 主账户
+
+cash:
+  hard_floor: 0.30           # 交易后现金低于此值，任何买入（含定投）暂停；只拦买入，不触发卖出
+  ideal: 0.40                # 应 ≥ hard_floor
+  temporary_raise: null      # 只用于行情触发的临时防守，必须带到期日：
+  # temporary_raise: {value: 0.45, reason: "油价与长端利率共振", exit: "Brent < 95 且 10Y < 4.8% 连续 5 日", expires: 2027-01-02}
+
+limits:
+  single_trade_pct: 0.05
+  single_direction_pct: 0.20 # 每个风险桶（核心和战术）
+  high_vol_bucket_pct: 0.10  # 每个战术桶
+  domestic_tactical_pct: 0.15
+  event_budget_pct: 0       # C0 事件仓预算；0 表示不做事件仓
+  max_candidates: 3
+  min_purchase: 10           # 平台最低申购额，用于取整
+
+holdings_roles:              # 不写则按 references/ledger-and-risk.md 的默认规则判断
+  # "某沪深300指数联接A": {role: core, bucket: 境内宽基}
+  # "某半导体ETF联接C": {role: tactical, bucket: 境内科技}
+
+freshness:                   # 单位：交易日；快照当天为 0
+  fresh_max_days: 2
+  stale_max_days: 7
+  overdue_grace_days: 2
+
+signals:
+  regime_index: 沪深300
+  breadth_strong: 0.60
+  breadth_weak: 0.30
+  breadth_panic: 0.10
+  panic_index_drop: 0.03
+  volume_up: 1.10
+  volume_down: 0.90
+  no_chase_day_gain: 0.03
+  profit_protect_pct: 0.08
+
+dca:                         # 只受现金硬底线和核心桶上限约束
+  - fund: "示例：某纳斯达克100指数基金 I 类"
+    bucket: 美股成长
+    amount: 200
+    schedule: weekly_wed
+    drawdown_tiers:          # 指数相对近 52 周最高收盘价的回撤；只在定投日判断
+      - {drawdown: 0.10, extra: 200}
+      - {drawdown: 0.15, extra: 400}
+      - {drawdown: 0.20, extra: 600}
+      - {drawdown: 0.25, extra: 0, note: "停止机械加仓，重新评估"}
+
+benchmark:
+  static: {cash: 0.5, 沪深300: 0.5}
+  rebalance: monthly
+
+log:
+  destination: markdown      # notion | markdown | none
+  path: ./fund-log/
+  # notion_data_source: "collection://..."
+
+changelog: []
+# - {version: 2, date: 2026-12-05, field: cash.hard_floor, from: 0.30, to: 0.40, reason: "用户指令"}
