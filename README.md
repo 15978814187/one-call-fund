@@ -1,4 +1,6 @@
-# fund-decision-coach
+# 一日一决 · one-call-fund
+
+每天只做一个能执行、能验证的基金决定，"今天 0 元"也算。
 
 给 AI 编程助手（Cursor、Claude Code、Codex 等支持 Agent Skills 的工具）用的基金决策 skill。它把"今天基金怎么打"变成一个固定流程：先核账户，再看市场，最后按风险预算给出金额或明确的 0 元，并且每天留下可以打分的预测，每周用分数检查判断有没有用。
 
@@ -25,8 +27,8 @@
 
 把整个文件夹放到你的 skills 目录：
 
-- Cursor：`~/.cursor/skills/fund-decision-coach/`（个人）或项目内 `.cursor/skills/fund-decision-coach/`
-- Claude Code：`~/.claude/skills/fund-decision-coach/`
+- Cursor：`~/.cursor/skills/one-call-fund/`（个人）或项目内 `.cursor/skills/one-call-fund/`
+- Claude Code：`~/.claude/skills/one-call-fund/`
 - 其他支持 `SKILL.md` 的工具：放到对应的 skills 目录
 
 然后复制 `templates/config.example.yaml` 为 `fund-coach.config.yaml`，按自己的情况改现金底线、仓位上限和定投计划。
